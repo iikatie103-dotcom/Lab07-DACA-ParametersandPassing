@@ -30,6 +30,7 @@ public class Main
         String surname, givenName, category, cardNum, birthCountry, termsAndConditions;
         char sex;
 
+
         //parts of fields
         String birthMonth;
         int uscisNum1, uscisNum2, uscisNum3, birthDay, birthYear,
@@ -39,44 +40,52 @@ public class Main
         String uscisNum, dateOfBirth, validDate, expireDate;
 
         //INITIALIZATION SECTION
-        surname = "CHAPETON-LAMAS";
-        givenName = "NERY";
-        uscisNum1 = 12;
-        uscisNum2 = 4;
-        uscisNum3 = 789;
-        category = "C09";
-        cardNum = "SRC9876543210";
-        birthCountry = "Guatemala";
-        termsAndConditions = "None";
+        surname = UtilityBelt.readString("Surname: ", 2, 50);
+        givenName = UtilityBelt.readString("Given Name: ", 2, 50);
+        uscisNum1 = UtilityBelt.readInt("First three digits of USCIS number: ", 000, 999);
+        uscisNum2 = UtilityBelt.readInt("Second three digits of USCIS number: ", 000, 999);
+        uscisNum3 = UtilityBelt.readInt("Third three digits of USCIS number: ", 000, 999);
+        category = UtilityBelt.readString("Category: ", 3, 3);
+        cardNum = UtilityBelt.readString("Card Number: ", 13, 13);
+        birthCountry = UtilityBelt.readString("Birth Country: ", 3, 20);
+        termsAndConditions = UtilityBelt.readString("Terms and Conditions: ", 4, 25);
 
-        birthDay = 1;
-        birthMonth = "JAN";
-        birthYear = 1970;
+        birthDay = UtilityBelt.readInt("Birth day: ", 1, 31);
+        birthMonth = UtilityBelt.readString("Birth month: ", 3, 3);
+        birthYear = UtilityBelt.readInt("Birth year: ", 0000, 2026);
 
-        sex = 'M'; //note single quotes
+        sex = UtilityBelt.readChar("Enter sex: ", "MFmf");
 
-        validMonth = 2;
-        validDay = 2;
-        validYear = 2020;
+        validMonth = UtilityBelt.readInt("Month valid from: ", 1, 12);
+        validDay = UtilityBelt.readInt("Day valid from: ", 1, 31);
+        validYear = UtilityBelt.readInt("Valid year from: ", 0000, 2026);
 
-        expireMonth = 2;
-        expireDay = 2;
-        expireYear = 2022;
+        expireMonth = UtilityBelt.readInt("Month expires: ", 1, 12);;
+        expireDay = UtilityBelt.readInt("Day expires: ", 1, 31);
+        expireYear = UtilityBelt.readInt("Year expires: ", 0000, 3000);
+
 
         //Strings to help clean up long printf's below
         uscisNum = String.format("%03d-%03d-%03d", uscisNum1, uscisNum2, uscisNum3);
         dateOfBirth = String.format("%02d %s %d", birthDay, birthMonth, birthYear);
-        validDate = String.format("%02d/%02d/%4d", validMonth, validDay, validYear);
-        expireDate = String.format("%02d/%02d/%4d", expireMonth, expireDay, expireYear);
-        System.out.println(Main.formatCard(surname, givenName,
-                 category,  cardNum,  birthCountry,
-                 termsAndConditions,  sex,  uscisNum,
-             dateOfBirth,  validDate,  expireDate));
+        validDate = Main.formatDate(validMonth, validDay, validYear);
+        expireDate = Main.formatDate(expireMonth, expireDay, expireYear);
+
 
         //INPUT + CALCULATION SECTION
         //N/A
 
+
+
+
+
+
+
         //OUTPUT SECTION
+        System.out.println(Main.formatCard(surname, givenName,
+                category,  cardNum,  birthCountry,
+                termsAndConditions,  sex,  uscisNum,
+                dateOfBirth,  validDate,  expireDate));
         /**System.out.printf("╔══════════════════════════════════════════════════════════════════════╗%n");
         System.out.printf("║%35s%35s║%n", TITLE_USA, "");
         System.out.printf("║%60s%10s║%n", TITLE_EAC, "");
@@ -119,8 +128,8 @@ public class Main
         card += String.format("║%-25s%-45s║%n", ASCII_ART_7, termsAndConditions);
         card += String.format("║%-25s%-15s%-30s║%n", ASCII_ART_8, LABEL_BIRTH_DATE, LABEL_SEX);
         card += String.format("║%-25s%-15s%-30s║%n", ASCII_ART_9, dateOfBirth, sex);
-        card += String.format("║%-25s%-15s%-30s║%n", "", LABEL_VALID_DATE, Main.formatDate(2,2,2020));
-        card += String.format("║%-25s%-15s%-30s║%n", "", LABEL_EXPIRE_DATE, Main.formatDate(2, 2, 2022));
+        card += String.format("║%-25s%-15s%-30s║%n", "", LABEL_VALID_DATE, validDate);
+        card += String.format("║%-25s%-15s%-30s║%n", "", LABEL_EXPIRE_DATE, expireDate);
         card += String.format("║%-25s%-45s║%n", ASCII_CREDIT, LABEL_REENTRY_DISCLAIMER);
         card += String.format("╚══════════════════════════════════════════════════════════════════════╝%n");
 
